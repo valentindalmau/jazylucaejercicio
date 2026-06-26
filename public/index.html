@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verificador · Semáforos</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <h1>🚦 Verificador · Semáforos</h1>
+  <p class="sub">Pegá tu solución, elegí el lenguaje y validala con pruebas aleatorias contra la solución de referencia.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <details class="statement" open>
+      <summary>📋 Enunciado y formato de E/S</summary>
+      <div class="statement-body">
+        <p>Una avenida tiene <b>n</b> semáforos. El semáforo <i>i</i> está a distancia <code>d_i</code>
+        del anterior (el primero, del punto de partida). Antes de <code>I_i</code> está en rojo; desde
+        <code>I_i</code> alterna <code>V_i</code> s en verde y <code>R_i</code> s en rojo.</p>
+        <p>Dos vehículos parten en t=0. El <b>ideal</b> tarda 0 s entre semáforos (pero respeta las luces).
+        El vehículo <b>C</b> va a velocidad constante <code>s</code> y solo se detiene en rojo.</p>
+        <p>Hallar el <b>ínfimo</b> <code>s</code> para el que <b>algún</b> semáforo es cruzado por ambos
+        <b>exactamente en el mismo instante</b>. Si es imposible para toda <code>s</code> finita, imprimir <code>-1</code>.</p>
+        <hr/>
+        <p><b>Entrada</b> (múltiples casos en una sola corrida):</p>
+<pre>T                      (cantidad de casos)
+por cada caso:
+  n
+  d_1 I_1 V_1 R_1
+  ...
+  d_n I_n V_n R_n</pre>
+        <p><b>Salida:</b> <code>T</code> líneas, cada una con el ínfimo <code>s</code> (o <code>-1</code>).
+        Se acepta error absoluto/relativo ≤ 1e-6.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel">
+    <div class="controls">
+      <label>Lenguaje
+        <select id="lang">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="typescript">TypeScript</option>
+        </select>
+      </label>
+      <label># Pruebas
+        <input id="numTests" type="number" value="100" min="1" max="500" />
+      </label>
+      <label>Seed (opcional)
+        <input id="seed" type="number" placeholder="aleatorio" />
+      </label>
+      <button id="loadExample" type="button">Cargar ejemplo correcto</button>
+      <button id="run" type="button" class="primary">▶ Verificar</button>
+    </div>
+    <div id="env" class="env"></div>
+    <textarea id="code" spellcheck="false" placeholder="Pegá tu solución acá..."></textarea>
+  </section>
+
+  <section class="panel" id="resultPanel" style="display:none">
+    <div id="verdict"></div>
+    <div id="summary" class="summary"></div>
+    <div id="failBox"></div>
+    <details id="sampleBox"><summary>Primeros casos (entrada / esperado / tu salida)</summary><div id="sample"></div></details>
+    <details id="stderrBox" style="display:none"><summary>stderr</summary><pre id="stderr"></pre></details>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

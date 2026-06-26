@@ -1,0 +1,12 @@
+{
+  "name": "verificador-semaforos",
+  "version": "1.0.0",
+  "description": "Juez local para el problema de los semaforos (acepta Python, JavaScript y TypeScript).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
